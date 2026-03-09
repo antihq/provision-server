@@ -410,7 +410,7 @@ systemctl enable redis-server
 # INSTALL PHP 8.2
 # =============================================================================
 
-echo "[11/14] Install PHP 8.2..."
+echo "[11/15] Install PHP 8.2..."
 
 waitForAptUnlock
 apt-add-repository ppa:ondrej/php -y
@@ -476,7 +476,7 @@ echo "$SITES_USER ALL=NOPASSWD: /usr/sbin/service php8.2-fpm reload" >> /etc/sud
 # INSTALL PHP 8.3
 # =============================================================================
 
-echo "[12/14] Install PHP 8.3..."
+echo "[12/15] Install PHP 8.3..."
 
 waitForAptUnlock
 
@@ -541,7 +541,7 @@ echo "$SITES_USER ALL=NOPASSWD: /usr/sbin/service php8.3-fpm reload" >> /etc/sud
 # INSTALL PHP 8.4
 # =============================================================================
 
-echo "[13/14] Install PHP 8.4..."
+echo "[13/15] Install PHP 8.4..."
 
 waitForAptUnlock
 
@@ -602,14 +602,79 @@ service php8.4-fpm restart > /dev/null 2>&1
 
 echo "$SITES_USER ALL=NOPASSWD: /usr/sbin/service php8.4-fpm reload" >> /etc/sudoers.d/php-fpm
 
-# Set PHP 8.3 as default
-update-alternatives --set php /usr/bin/php8.3
+# =============================================================================
+# INSTALL PHP 8.5
+# =============================================================================
+
+echo "[14/15] Install PHP 8.5..."
+
+waitForAptUnlock
+
+apt-get install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y --force-yes \
+    php8.5-bcmath \
+    php8.5-cli \
+    php8.5-curl \
+    php8.5-dev \
+    php8.5-fpm \
+    php8.5-gd \
+    php8.5-gmp \
+    php8.5-igbinary \
+    php8.5-imap \
+    php8.5-intl \
+    php8.5-mbstring \
+    php8.5-memcached \
+    php8.5-msgpack \
+    php8.5-mysql \
+    php8.5-pgsql \
+    php8.5-readline \
+    php8.5-soap \
+    php8.5-sqlite3 \
+    php8.5-swoole \
+    php8.5-tokenizer \
+    php8.5-xml \
+    php8.5-zip
+
+waitForAptUnlock
+echo "extension=imagick.so" > /etc/php/8.5/mods-available/imagick.ini
+yes '' | apt-get install php8.5-imagick 2>/dev/null || echo "PHP 8.5 imagick not yet available, skipping..."
+
+waitForAptUnlock
+yes '' | apt-get install php8.5-redis 2>/dev/null || echo "PHP 8.5 redis not yet available, skipping..."
+
+# Configure PHP 8.5
+sed -i "s/error_reporting = .*/error_reporting = E_ALL/" /etc/php/8.5/cli/php.ini
+sed -i "s/display_errors = .*/display_errors = On/" /etc/php/8.5/cli/php.ini
+sed -i "s/memory_limit = .*/memory_limit = 512M/" /etc/php/8.5/cli/php.ini
+sed -i "s/;date.timezone.*/date.timezone = UTC/" /etc/php/8.5/cli/php.ini
+
+sed -i "s/error_reporting = .*/error_reporting = E_ALL/" /etc/php/8.5/fpm/php.ini
+sed -i "s/display_errors = .*/display_errors = Off/" /etc/php/8.5/fpm/php.ini
+sed -i "s/memory_limit = .*/memory_limit = 512M/" /etc/php/8.5/fpm/php.ini
+sed -i "s/;date.timezone.*/date.timezone = UTC/" /etc/php/8.5/fpm/php.ini
+
+sed -i "s/;request_terminate_timeout.*/request_terminate_timeout = 60/" /etc/php/8.5/fpm/pool.d/www.conf
+sed -i "s/^user = www-data/user = $SITES_USER/" /etc/php/8.5/fpm/pool.d/www.conf
+sed -i "s/^group = www-data/group = $SITES_USER/" /etc/php/8.5/fpm/pool.d/www.conf
+sed -i "s/;listen\.owner.*/listen.owner = $SITES_USER/" /etc/php/8.5/fpm/pool.d/www.conf
+sed -i "s/;listen\.group.*/listen.group = $SITES_USER/" /etc/php/8.5/fpm/pool.d/www.conf
+sed -i "s/;listen\.mode.*/listen.mode = 0666/" /etc/php/8.5/fpm/pool.d/www.conf
+sed -i "s/^pm.max_children.*=.*/pm.max_children = $PHP_PM_MAX_CHILDREN/" /etc/php/8.5/fpm/pool.d/www.conf
+
+chmod 733 /var/lib/php/sessions
+chmod +t /var/lib/php/sessions
+
+service php8.5-fpm restart > /dev/null 2>&1
+
+echo "$SITES_USER ALL=NOPASSWD: /usr/sbin/service php8.5-fpm reload" >> /etc/sudoers.d/php-fpm
+
+# Set PHP 8.5 as default
+update-alternatives --set php /usr/bin/php8.5
 
 # =============================================================================
 # INSTALL COMPOSER & NODE.JS
 # =============================================================================
 
-echo "[14/14] Install Composer and Node.js..."
+echo "[15/15] Install Composer and Node.js..."
 
 # Install Composer
 curl -sS https://getcomposer.org/installer | php -- --2
