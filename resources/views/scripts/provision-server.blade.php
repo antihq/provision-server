@@ -395,16 +395,16 @@ mysql --user="root" --password="$MYSQL_ROOT_PASSWORD" -e "FLUSH PRIVILEGES;"
 rm -f mysql-apt-config_0.8.36-1_all.deb
 
 # =============================================================================
-# INSTALL REDIS
+# INSTALL VALKEY
 # =============================================================================
 
-echo "[10/14] Install Redis..."
+echo "[10/14] Install Valkey..."
 
 waitForAptUnlock
-apt-get install -y redis-server
-sed -i 's/bind 127.0.0.1/bind 0.0.0.0/' /etc/redis/redis.conf
-service redis-server restart
-systemctl enable redis-server
+apt-get install -y valkey valkey-redis-compat
+sed -i 's/bind 127.0.0.1/bind 0.0.0.0/' /etc/valkey/valkey.conf
+service valkey-server restart
+systemctl enable valkey-server
 
 # =============================================================================
 # INSTALL PHP 8.2
