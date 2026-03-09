@@ -379,7 +379,6 @@ cat > /etc/mysql/mysql.conf.d/performance.cnf << EOF
 [mysqld]
 max_connections = $MYSQL_MAX_CONNECTIONS
 innodb_buffer_pool_size = $MYSQL_INNODB_BUFFER_POOL_SIZE
-default_authentication_plugin = mysql_native_password
 skip-log-bin
 bind-address = *
 EOF
@@ -637,7 +636,7 @@ chmod 600 /home/$SITES_USER/.config/composer/auth.json
 
 # Install Node.js LTS
 waitForAptUnlock
-curl --silent --location https://deb.nodesource.com/setup_22.x | bash -
+curl --silent --location https://deb.nodesource.com/setup_24.x | bash -
 apt-get update
 waitForAptUnlock
 apt-get install -y --force-yes nodejs
