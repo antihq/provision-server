@@ -417,7 +417,7 @@ apt-add-repository ppa:ondrej/php -y
 apt-get update
 waitForAptUnlock
 
-apt-get install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y --force-yes \
+apt-get install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y \
     php8.2-bcmath \
     php8.2-cli \
     php8.2-curl \
@@ -480,7 +480,7 @@ echo "[12/15] Install PHP 8.3..."
 
 waitForAptUnlock
 
-apt-get install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y --force-yes \
+apt-get install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y \
     php8.3-bcmath \
     php8.3-cli \
     php8.3-curl \
@@ -499,7 +499,7 @@ apt-get install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force
     php8.3-readline \
     php8.3-soap \
     php8.3-sqlite3 \
-    php8.3-swoole \
+    php8.3-openswoole \
     php8.3-tokenizer \
     php8.3-xml \
     php8.3-zip
@@ -545,7 +545,7 @@ echo "[13/15] Install PHP 8.4..."
 
 waitForAptUnlock
 
-apt-get install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y --force-yes \
+apt-get install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y \
     php8.4-bcmath \
     php8.4-cli \
     php8.4-curl \
@@ -564,7 +564,7 @@ apt-get install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force
     php8.4-readline \
     php8.4-soap \
     php8.4-sqlite3 \
-    php8.4-swoole \
+    php8.4-openswoole \
     php8.4-tokenizer \
     php8.4-xml \
     php8.4-zip
@@ -610,7 +610,7 @@ echo "[14/15] Install PHP 8.5..."
 
 waitForAptUnlock
 
-apt-get install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y --force-yes \
+apt-get install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y \
     php8.5-bcmath \
     php8.5-cli \
     php8.5-curl \
@@ -629,7 +629,6 @@ apt-get install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force
     php8.5-readline \
     php8.5-soap \
     php8.5-sqlite3 \
-    php8.5-swoole \
     php8.5-tokenizer \
     php8.5-xml \
     php8.5-zip
@@ -640,6 +639,9 @@ yes '' | apt-get install php8.5-imagick 2>/dev/null || echo "PHP 8.5 imagick not
 
 waitForAptUnlock
 yes '' | apt-get install php8.5-redis 2>/dev/null || echo "PHP 8.5 redis not yet available, skipping..."
+
+waitForAptUnlock
+yes '' | apt-get install php8.5-openswoole 2>/dev/null || echo "PHP 8.5 openswoole not yet available, skipping..."
 
 # Configure PHP 8.5
 sed -i "s/error_reporting = .*/error_reporting = E_ALL/" /etc/php/8.5/cli/php.ini
@@ -704,7 +706,7 @@ waitForAptUnlock
 curl --silent --location https://deb.nodesource.com/setup_24.x | bash -
 apt-get update
 waitForAptUnlock
-apt-get install -y --force-yes nodejs
+apt-get install -y nodejs
 
 # Install global Node packages
 npm install -g fx gulp n pm2 svgo yarn zx
